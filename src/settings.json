@@ -1,0 +1,44 @@
+{
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
+    "files.encoding": "utf8",
+    "task.saveBeforeRun": "always",
+    "workbench.colorTheme": "Dark+",
+    "clangd.path": "${env:VSCODE_PORTABLE}/user-data/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/23.1.0/clangd_23.1.0/bin/clangd.exe",
+    "clangd.fallbackFlags": [
+        "--target=x86_64-w64-mingw32",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-isystem",
+        "${env:VSCODE_PORTABLE}/w64devkit-lite/include"
+    ],
+    "editor.inlayHints.enabled": "off",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell UTF-8": {
+            "path": "powershell.exe",
+            "args": [
+                "-NoLogo",
+                "-NoExit",
+                "-Command",
+                "[Console]::InputEncoding = [System.Text.UTF8Encoding]::new(); [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $OutputEncoding = [System.Text.UTF8Encoding]::new()"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell UTF-8",
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "C: Build and Run",
+                "type": "lldb",
+                "request": "launch",
+                "program": "${fileDirname}/${fileBasenameNoExtension}.exe",
+                "cwd": "${fileDirname}",
+                "preLaunchTask": "C: Build",
+                "terminal": "integrated",
+                "stopOnEntry": false
+            }
+        ]
+    }
+}
